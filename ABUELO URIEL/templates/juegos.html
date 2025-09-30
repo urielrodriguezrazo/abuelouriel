@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Juegos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h1>🎮 Juegos</h1>
+    <a href="/">⬅ Volver</a>
+
+    <div class="juegos-menu">
+        <button onclick="window.location.href='/juego/bomberman'">💣 Bomberman</button>
+        <button onclick="window.location.href='/juego/snake'">🐍 Snake</button>
+        <button onclick="window.location.href='/juego/pacman'">👻 Pac-Man</button>
+    </div>
+</body>
+</html>

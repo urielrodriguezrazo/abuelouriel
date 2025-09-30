@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Publicaciones</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>ABUELO URIEL - Mis Publicaciones</h1>
+    </header>
+
+    <a href="/">⬅ Volver a Inicio</a>
+
+    <!-- Solo tú puedes publicar -->
+    <section class="publicar-section">
+        <form action="/publicaciones" method="POST" enctype="multipart/form-data">
+            <input type="password" name="clave" placeholder="Clave admin" required><br>
+            <textarea name="texto" placeholder="Escribe algo..." style="width:90%; height:80px;"></textarea><br>
+            <input type="file" name="archivo" accept="image/*,video/*,.pdf,.txt,.doc,.docx"><br>
+            <button type="submit">📤 Publicar</button>
+        </form>
+    </section>
+
+    <hr>
+
+    <!-- Mostrar publicaciones -->
+    {% for pub in publicaciones %}
+        <div class="post" style="margin-bottom:30px;">
+            {% if pub.texto %}
+                <p>{{ pub.texto }}</p>
+            {% endif %}
+
+            {% if pub.archivo %}
+                {% if pub.tipo == "imagen" %}
+                    <img src="{{ pub.archivo }}" style="max-width:90%; height:auto; margin-top:10px;">
+                {% elif pub.tipo == "video" %}
+                    <video style="max-width:90%; height:auto; margin-top:10px;" controls>
+                        <source src="{{ pub.archivo }}" type="video/mp4">
+                        Tu navegador no soporta videos.
+                    </video>
+                {% else %}
+                    <a href="{{ pub.archivo }}" download>📄 Descargar archivo</a>
+                {% endif %}
+            {% endif %}
+
+            <div style="margin-top:10px;">
+                👍 {{ pub.likes }} 
+                <a href="/like/{{ pub.id }}">Me gusta</a> | 
+                👎 {{ pub.dislikes }} 
+                <a href="/dislike/{{ pub.id }}">No me gusta</a>
+            </div>
+
+            <!-- Solo tú puedes borrar -->
+            <form action="/delete/{{ pub.id }}" method="POST" style="margin-top:5px;">
+                <input type="password" name="clave" placeholder="Clave admin" required>
+                <button type="submit">🗑 Borrar</button>
+            </form>
+        </div>
+        <hr>
+    {% endfor %}
+</body>
+</html>

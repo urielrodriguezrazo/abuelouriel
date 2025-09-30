@@ -1,0 +1,29 @@
+body {
+    background: black;
+    color: #00ff00;
+    text-align: center;
+    font-family: monospace;
+}
+
+canvas {
+    border: 2px solid #00ff00;
+    margin-top: 20px;
+    background: #111;
+}
+
+.controls {
+    margin-top: 20px;
+}
+.controls button {
+    background: #004d00;
+    border: 1px solid #00ff00;
+    color: #00ff00;
+    padding: 10px;
+    margin: 5px;
+    font-size: 18px;
+    cursor: pointer;
+}
+.controls button:hover {
+    background: #00ff00;
+    color: black;
+}

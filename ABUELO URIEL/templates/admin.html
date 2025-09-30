@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Admin - Abuelo Uriel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+    <header>
+        <h1>Admin - Publicar</h1>
+    </header>
+
+    <main>
+        {% if error %}
+            <div class="alert error">{{ error }}</div>
+        {% endif %}
+        {% if success %}
+            <div class="alert success">{{ success }}</div>
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data">
+            <label>Clave admin</label><br>
+            <input type="password" name="admin_key" required><br><br>
+
+            <label>Texto (opcional)</label><br>
+            <textarea name="texto" rows="4" cols="50"></textarea><br><br>
+
+            <label>Archivo (imagen o video)</label><br>
+            <input type="file" name="archivo" accept="image/*,video/mp4"><br><br>
+
+            <button type="submit">Publicar</button>
+        </form>
+
+        <p><a href="/">Volver a la página principal</a></p>
+    </main>
+</body>
+</html>
